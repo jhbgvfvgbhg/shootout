@@ -1,11 +1,33 @@
 <!doctype html>
-
 <html>
-  <head>
-    <link rel="stylesheet" href="lib/style.css">
-    <script src="lib/script.js"></script>
- 
- <iframe width="560" height="315" allow="fullscreen; autoplay; encrypted-media" src="https://games.construct.net/53185/latest" frameborder="0" allowfullscreen="true" msallowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true" allowpaymentrequest="false" referrerpolicy="unsafe-url" sandbox="allow-same-origin allow-forms allow-scripts allow-pointer-lock allow-orientation-lock allow-popups" scrolling="no"></iframe>
-  </body>
+<head>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: black;
+    }
+
+    iframe {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <iframe 
+    src="https://games.construct.net/53185/latest"
+    allow="fullscreen; autoplay; encrypted-media"
+    allowfullscreen
+    referrerpolicy="unsafe-url"
+    sandbox="allow-same-origin allow-forms allow-scripts allow-pointer-lock allow-orientation-lock allow-popups"
+    scrolling="no">
+  </iframe>
+</body>
 </html>
-    :)
