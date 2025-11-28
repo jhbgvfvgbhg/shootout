@@ -1,47 +1,59 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Fullscreen Construct Game Hack</title>
 <style>
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-  background: black;
-}
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: black;
+  }
 
-iframe {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw !important;
-  height: 100vh !important;
-  border: none;
-  transform: none;
-}
+  /* Enlarge iframe container */
+  #game {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    /* Multiply the size to "enhance" it */
+    width: 400%;
+    height: 400%;
+
+    /* scale it back to fit screen */
+    transform: scale(0.25);
+    transform-origin: top left;
+
+    border: none;
+  }
 </style>
 </head>
-
 <body>
+
 <iframe 
+  id="game"
   src="https://games.construct.net/53185/latest"
-  allow="fullscreen; autoplay; gamepad"
-  allowfullscreen
-  frameborder="0">
+  allow="autoplay; fullscreen"
+  frameborder="0"
+  sandbox="allow-same-origin allow-forms allow-scripts allow-pointer-lock allow-orientation-lock allow-popups"
+  scrolling="no">
 </iframe>
 
 <script>
-// Hard resize JUST IN CASE Construct overrides sizing
-function resizeGame() {
-  const f = document.querySelector("iframe");
-  f.style.width = window.innerWidth + "px";
-  f.style.height = window.innerHeight + "px";
-}
-window.addEventListener("resize", resizeGame);
-resizeGame();
+  // Dynamically resize the iframe if window size changes
+  function resizeGame() {
+    const f = document.getElementById("game");
+    const scaleFactor = 0.25; // matches transform
+    f.style.width = window.innerWidth / scaleFactor + "px";
+    f.style.height = window.innerHeight / scaleFactor + "px";
+  }
+
+  window.addEventListener("resize", resizeGame);
+  resizeGame();
 </script>
 
 </body>
